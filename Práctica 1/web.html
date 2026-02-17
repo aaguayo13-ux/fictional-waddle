@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Simple</title>
+    <style>
+        body { font-family: Arial; max-width: 400px; margin: 50px auto; }
+        input { padding: 8px; margin: 5px 0; width: 100%; }
+        button { padding: 10px 20px; margin: 10px 5px 10px 0; cursor: pointer; }
+        #resultado { margin-top: 30px; padding: 10px; background: #e8f5e9; display: none; }
+    </style>
+</head>
+<body>
+    <h1>Formulario</h1>
+    
+    <input type="text" id="nombre" placeholder="Nombre">
+    <input type="number" id="edad" placeholder="Edad">
+    <input type="email" id="correo" placeholder="Correo">
+    
+    <button onclick="enviar()">Enviar</button>
+    <button onclick="limpiar()">Limpiar</button>
+    
+    <div id="resultado"></div>
+    
+    <script>
+        function enviar() {
+            let nombre = document.getElementById('nombre').value;
+            let edad = document.getElementById('edad').value;
+            let correo = document.getElementById('correo').value;
+            
+            if (nombre === '' || edad === '' || correo === '') {
+                alert('Todos los campos son obligatorios');
+                return;
+            }
+            
+            let resultado = document.getElementById('resultado');
+            resultado.innerHTML = `<h2>Datos enviados:</h2>
+                <p><strong>Nombre:</strong> ${nombre}</p>
+                <p><strong>Edad:</strong> ${edad}</p>
+                <p><strong>Correo:</strong> ${correo}</p>`;
+            resultado.style.display = 'block';
+            
+            console.log({nombre, edad, correo});
+        }
+        
+        function limpiar() {
+            document.getElementById('nombre').value = '';
+            document.getElementById('edad').value = '';
+            document.getElementById('correo').value = '';
+            document.getElementById('resultado').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
